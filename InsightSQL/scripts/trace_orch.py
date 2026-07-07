@@ -1,0 +1,10 @@
+from agents.orchestrator import InsightSQLOrchestrator
+from utils.sample_db import SampleDatabaseClient
+
+client = SampleDatabaseClient()
+orchestrator = InsightSQLOrchestrator(db_client=client)
+
+question = "which artist has the most tracks in the database"
+response = orchestrator.analyze(question)
+print("SQL:", response.result.sql)
+print("ROWS:", response.result.rows)
